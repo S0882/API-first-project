@@ -1,3 +1,0 @@
-{"FirstName":"a","LastName":"a","UserEmail":"a@b.c","Password":"aaa","Id":1}
-{"FirstName":"b","LastName":"b","UserEmail":"a@b.c","Password":"bbb","Id":2}
-{"FirstName":"c","LastName":"c","UserEmail":"a@b.c","Password":"ccc","Id":3}

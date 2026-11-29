@@ -1,17 +1,21 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
-namespace Entities
+namespace Repository.DB;
+
+public partial class User
 {
-    public class User
-    {
-        [Required]
-        public string FirstName { get; set; }
-        [Required]
-        public string LastName { get; set; }
-        [EmailAddress, Required]
-        public string UserEmail { get; set; }
-        [Required]
-        public string Password { get; set; }
-        public int Id { get; set; }
-    }
+    [EmailAddress, Required]
+    public string Email { get; set; } = null!;
+    [Required]
+    public string FirstName { get; set; } = null!;
+    [Required]
+    public string LastName { get; set; } = null!;
+    [Required]
+    public string Password { get; set; } = null!;
+    [Key]
+    public int Id { get; set; }
+
+    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 }

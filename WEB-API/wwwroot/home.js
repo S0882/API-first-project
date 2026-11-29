@@ -3,7 +3,7 @@
     const userData = {
         firstName: document.querySelector("#firstName").value,
         lastName: document.querySelector("#lastName").value,
-        userEmail: document.querySelector("#userEmail").value,
+        Email: document.querySelector("#Email").value,
         password: document.querySelector("#password").value
     };
     try {
@@ -30,7 +30,7 @@ const Strong = async () => {
 
     password = document.querySelector("#password").value;
     try {
-        const responsePost = await fetch('api/Passwords/Password',
+        const responsePost = await fetch('api/Password/Password',
             {
                 method: 'POST',
                 headers: {

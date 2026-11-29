@@ -9,7 +9,7 @@ namespace Services
 {
     public class PasswordService : IPasswordService
     {
-        public int Post(string password)
+        public int GetStrength(string password)
         {
             return Zxcvbn.Core.EvaluatePassword(password).Score;
         }

@@ -2,6 +2,6 @@
 {
     public interface IPasswordService
     {
-        int Post(string password);
+        int GetStrength(string password);
     }
 }

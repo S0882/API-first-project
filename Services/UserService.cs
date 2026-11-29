@@ -1,5 +1,6 @@
 ﻿using Entities;
 using Repository;
+using Repository.DB;
 using System.Text.Json;
 
 
@@ -7,41 +8,31 @@ namespace Services
 {
     public class UserService : IUserService
     {
-        IUserRepository _userRepository;
+        private readonly IUserRepository _userRepository;
 
         public UserService(IUserRepository userRepository)
         {
             _userRepository = userRepository;
         }
 
-        public IEnumerable<string> Get()
+        public async Task<User?> GetByIdAsync(int id)
         {
-            return _userRepository.Get();
+            return await _userRepository.GetByIdAsync(id);
         }
 
-        public async Task<User?> GetAsync(int id)
+        public async Task<User> RegisterAsync(User user)
         {
-            return await _userRepository.GetAsync(id);
+            return await _userRepository.AddAsync(user);
         }
 
-        public async Task<User> PostAsync(User user)
+        public async Task<User?> LoginAsync(UserLogin loginUser)
         {
-            return await _userRepository.PostAsync(user);
+            return await _userRepository.GetByEmailAsync(loginUser.UserLogEmail);
         }
 
-        public async Task<User> LoginAsync(UserLogin loginUser)
+        public async Task<User?> UpdateAsync(int id, User userToUpdate)
         {
-            return await _userRepository.LoginAsync(loginUser);
-        }
-
-        public async Task PutAsync(int id, User userToUpdate)
-        {
-            await _userRepository.PutAsync(id, userToUpdate);
-        }
-
-        public async Task DeleteAsync(int id)
-        {
-            await _userRepository.DeleteAsync(id);
+            return await _userRepository.UpdateAsync(id, userToUpdate);
         }
     }
 }

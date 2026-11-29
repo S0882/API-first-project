@@ -3,7 +3,7 @@
 const user2 = JSON.parse(sessionStorage.getItem("User"));
 document.querySelector("#firstName").value = user2.firstName;
 document.querySelector("#lastName").value = user2.lastName;
-document.querySelector("#userEmail").value = user2.userEmail;
+document.querySelector("#Email").value = user2.email;
 document.querySelector("#password").value = user2.password;
 
 const Update = async () => {
@@ -12,7 +12,7 @@ const Update = async () => {
     const userUpdate = {
         firstName: document.querySelector("#firstName").value,
         lastName: document.querySelector("#lastName").value,
-        userEmail: document.querySelector("#userEmail").value,
+        Email: document.querySelector("#Email").value,
         password: document.querySelector("#password").value,
         id: userId
     };

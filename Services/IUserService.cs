@@ -1,14 +1,13 @@
 ﻿using Entities;
+using Repository.DB;
 
 namespace Services
 {
     public interface IUserService
     {
-        Task DeleteAsync(int id);
-        IEnumerable<string> Get();
-        Task<User?> GetAsync(int id);
-        Task<User> LoginAsync(UserLogin loginUser);
-        Task<User> PostAsync(User user);
-        Task PutAsync(int id, User userToUpdate);
+        Task<User?> GetByIdAsync(int id);
+        Task<User> RegisterAsync(User user);
+        Task<User?> LoginAsync(UserLogin loginUser);
+        Task<User?> UpdateAsync(int id, User userToUpdate);
     }
 }

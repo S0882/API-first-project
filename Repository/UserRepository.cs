@@ -1,93 +1,49 @@
 ﻿using System.Text.Json;
 using Entities;
+using Repository.DB;
+using System.Linq;
+using Microsoft.EntityFrameworkCore;
+using System;
+using Microsoft.VisualBasic;
 
 namespace Repository
 {
     public class UserRepository : IUserRepository
     {
-        static string FilePath = "..\\Repository\\User.txt";
-
-        public IEnumerable<string> Get()
+        private readonly OnlineStoreDbContext _DbContext;
+        public UserRepository(OnlineStoreDbContext onlineStoreDbContext)
         {
-            return new string[] { "Shifrah", "Tamar" };
+            this._DbContext = onlineStoreDbContext;
         }
 
-        public async Task<User?> GetAsync(int id)
+        public async Task<User?> GetByIdAsync(int id)
         {
-            using (StreamReader reader = System.IO.File.OpenText(FilePath))
-            {
-                string? currentUserInFile;
-                while ((currentUserInFile = await reader.ReadLineAsync()) != null)
-                {
-                    User? user = JsonSerializer.Deserialize<User>(currentUserInFile);
-                    if (user != null && user.Id == id)
-                        return user;
-                }
-            }
-            return null;
+            return await _DbContext.Users.FirstOrDefaultAsync(x => x.Id == id);
         }
 
-        public async Task<User> PostAsync(User user)
+        public async Task<User> AddAsync(User user)
         {
-            //int numberOfUsers = await System.IO.File.ReadLinesAsync(FilePath).Count();
-
-            int numberOfUsers = File.Exists(FilePath)
-            ? (await File.ReadAllLinesAsync(FilePath)).Length
-            : 0;
-
-
-            user.Id = numberOfUsers + 1;
-            string userJson = JsonSerializer.Serialize(user);
-            await System.IO.File.AppendAllTextAsync(FilePath, userJson +
-            Environment.NewLine);
+            await _DbContext.Users.AddAsync(user);
+            await _DbContext.SaveChangesAsync();
             return user;
         }
 
-        public async Task<User> LoginAsync(UserLogin loginUser)
+        public async Task<User?> GetByEmailAsync(string email)
         {
-            using (StreamReader reader = System.IO.File.OpenText(FilePath))
-            {
-                string? currentUserInFile;
-                while ((currentUserInFile = await reader.ReadLineAsync()) != null)
-                {
-                    User? user =
-                    JsonSerializer.Deserialize<User>(currentUserInFile);
-                    if (user != null && user.UserEmail == loginUser.UserLogEmail && user.Password ==
-                    loginUser.LogPassword)
-                        return user;
-                }
-            }
-
-            return null;
+            return await _DbContext.Users.FirstOrDefaultAsync(x => x.Email == email);
         }
 
-        public async Task PutAsync(int id, User userToUpdate)
+        public async Task<User?> UpdateAsync(int id, User userToUpdate)
         {
-            string textToReplace = string.Empty;
-            using (StreamReader reader =
-            System.IO.File.OpenText(FilePath))
+           var existingUser = await _DbContext.Users.FindAsync(id);
+            if (existingUser == null)
             {
-                string currentUserInFile;
-                while ((currentUserInFile = await reader.ReadLineAsync()) != null)
-                {
-                    User user =
-                    JsonSerializer.Deserialize<User>(currentUserInFile);
-                    if (user.Id == id)
-                        textToReplace = currentUserInFile;
-                    break;
-                }
+                return null;
             }
-            if (textToReplace != string.Empty)
-            {
-                userToUpdate.Id = id;
-                string text = await System.IO.File.ReadAllTextAsync(FilePath);
-                text = text.Replace(textToReplace, JsonSerializer.Serialize(userToUpdate));
-                System.IO.File.WriteAllText(FilePath, text);
-            }
-        }
-
-        public async Task DeleteAsync(int id)
-        {
+            userToUpdate.Id = id;
+            _DbContext.Entry(existingUser).CurrentValues.SetValues(userToUpdate);
+            await _DbContext.SaveChangesAsync();
+            return existingUser;
         }
     }
 }
