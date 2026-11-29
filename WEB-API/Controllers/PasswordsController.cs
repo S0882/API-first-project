@@ -6,11 +6,11 @@ namespace WEB_API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class PasswordController : ControllerBase
+    public class PasswordsController : ControllerBase
     {
         private readonly IPasswordService _passwordService;
 
-        public PasswordController(IPasswordService passwordService)
+        public PasswordsController(IPasswordService passwordService)
         {
             _passwordService = passwordService;
         }

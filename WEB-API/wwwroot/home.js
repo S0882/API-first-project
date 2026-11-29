@@ -30,7 +30,7 @@ const Strong = async () => {
 
     password = document.querySelector("#password").value;
     try {
-        const responsePost = await fetch('api/Password/Password',
+        const responsePost = await fetch('api/Passwords/Password',
             {
                 method: 'POST',
                 headers: {

@@ -23,7 +23,6 @@ namespace WEB_API.Controllers
             _passwordService = passwordService;
         }
 
-        // GET api/<User>/5
         [HttpGet("{id}")]
         public async Task<ActionResult<User>> Get(int id)
         {
@@ -34,7 +33,6 @@ namespace WEB_API.Controllers
             return NotFound();
         }
 
-        // POST api/<User>
         [HttpPost]
         public async Task<ActionResult<User>> Post([FromBody] User user)
         {
@@ -59,7 +57,6 @@ namespace WEB_API.Controllers
             return Ok(user);
         }
 
-        // PUT api/<UsersController>/5
         [HttpPut("{id}")]
         public async Task<ActionResult> Put(int id, [FromBody] User userToUpdate)
         {
