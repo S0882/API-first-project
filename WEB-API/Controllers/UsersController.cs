@@ -34,6 +34,7 @@ namespace WEB_API.Controllers
         }
 
         [HttpPost]
+        //POST returns 400 here: the reply names a field that the request does not send. Which field is it, and does your request send it?
         public async Task<ActionResult<User>> Post([FromBody] User user)
         {
             //האם נכון לעשות את זה בסרביס ולא כאן? או לפחות לעשות בתוספת גם בסרביס?
