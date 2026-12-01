@@ -6,6 +6,8 @@ document.querySelector("#lastName").value = user2.lastName;
 document.querySelector("#Email").value = user2.email;
 document.querySelector("#password").value = user2.password;
 
+//In JavaScript, variables are written in camelCase: user2 is not a clear name, use something like currentUser
+//The fetch URL api/Users/ does not match the route in the API: check the case of the route, or the fetch URL, and the file name Update.js
 const Update = async () => {
 
     const userId = user2.id;

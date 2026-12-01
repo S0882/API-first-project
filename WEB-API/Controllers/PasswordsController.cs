@@ -17,6 +17,7 @@ namespace WEB_API.Controllers
 
         // POST api/<PasswordsController>
         [HttpPost("Password")]
+        //The assignment asks the password check to return the score: the body is the password as a JSON string, and this route is api/Passwords/Password
         public IActionResult Post([FromBody] string password)
         {
             return Ok(_passwordService.GetStrength(password));

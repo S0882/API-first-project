@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Entities\Entities.csproj" />
+    <!--The assignment asks the API project to reference only Services, and Services to reference Repositories: this reference skips the Services layer, so remove it-->
     <ProjectReference Include="..\Repository\Repository.csproj" />
     <ProjectReference Include="..\Services\Services.csproj" />
   </ItemGroup>

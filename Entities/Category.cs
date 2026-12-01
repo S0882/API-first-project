@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
+//The assignment asks the entity classes to be in the Entities project
+//The assignment asks the entity's namespace to be exactly the Entities project's namespace (Entities), with no extra segments
 namespace Repository.DB;
 
 public partial class Category
