@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+//These two usings are already written above: you can remove the duplicates
 using System;
 using System.Collections.Generic;
 using System.Text;
