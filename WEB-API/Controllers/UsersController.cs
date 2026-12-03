@@ -38,6 +38,7 @@ namespace WEB_API.Controllers
         {
             //האם נכון לעשות את זה בסרביס ולא כאן? או לפחות לעשות בתוספת גם בסרביס?
             int strengh = _passwordService.GetStrength(user.Password);
+            //The assignment asks the password strength threshold to be read from appsettings with IConfiguration, not written as a number here
             if (strengh < 2)
             {
                 return BadRequest("The password is too weak.");

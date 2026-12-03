@@ -8,6 +8,7 @@ using Repository.DB;
 
 namespace Repository
 {
+    //The assignment asks for a product search with LINQ: filter by description, minimum and maximum price and category ids, page with Skip and Take, and return the total count with CountAsync
     public class ProductRepository : IProductRepository
     {
         private readonly OnlineStoreDbContext _DbContext;
