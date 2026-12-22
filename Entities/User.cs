@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace Repository.DB;
+namespace Entities;
 
 public partial class User
 {

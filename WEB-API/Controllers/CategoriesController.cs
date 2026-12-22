@@ -1,8 +1,10 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Repository.DB;
+using Entities;
 using Services;
+using AutoMapper;
+using DTOs;
 
 namespace WEB_API.Controllers
 {
@@ -13,16 +15,20 @@ namespace WEB_API.Controllers
     {
 
         private readonly ICategoryService _categoryService;
-        public CategoriesController(ICategoryService categoryService)
+        private readonly IMapper _mapper;
+        public CategoriesController(ICategoryService categoryService, IMapper mapper)
         {
             _categoryService = categoryService;
+            _mapper = mapper;
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<Category>>> Get()
+        public async Task<ActionResult<List<DtoCategoryPresentation>>> Get()
         {
-            var categories = await _categoryService.GetAsync();
-            return Ok(categories);
+            List<Category> categories = await _categoryService.GetAsync();
+            List<DtoCategoryPresentation> dtoCategories = _mapper.Map<List<Category>, List<DtoCategoryPresentation>>(categories);
+            
+            return Ok(dtoCategories);
         }
     }
 }

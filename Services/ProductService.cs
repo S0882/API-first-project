@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Repository;
-using Repository.DB;
+using Entities;
 
 namespace Services
 {
@@ -17,9 +17,10 @@ namespace Services
             _productRepository = productRepository;
         }
 
-        public async Task<List<Product>> GetAsync()
+        public async Task<(List<Product> products, int total)> GetAsync(string? description, 
+            int? minPrice, int? maxPrice, int[]? categoryIds, int pageNumber, int pageSize)
         {
-            return await _productRepository.GetAsync();
+            return await _productRepository.GetAsync(description, minPrice, maxPrice, categoryIds, pageNumber, pageSize);
         }
         public async Task<Product?> GetByIdAsync(int id)
         {

@@ -1,5 +1,4 @@
 ﻿using Entities;
-using Repository.DB;
 
 namespace Services
 {
@@ -7,7 +6,7 @@ namespace Services
     {
         Task<User?> GetByIdAsync(int id);
         Task<User> RegisterAsync(User user);
-        Task<User?> LoginAsync(UserLogin loginUser);
+        Task<User?> LoginAsync(User loginUser);
         Task<User?> UpdateAsync(int id, User userToUpdate);
     }
 }

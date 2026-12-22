@@ -3,8 +3,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Repository;
-using Repository.DB;
+using Entities;
 using Services;
+using AutoMapper;
+using DTOs;
+using System.Drawing.Printing;
 
 namespace WEB_API.Controllers
 {
@@ -15,29 +18,35 @@ namespace WEB_API.Controllers
     {
 
         private readonly IProductService _productService;
+        private readonly IMapper _mapper;
 
-        public ProductsController(IProductService productService)
+        public ProductsController(IProductService productService, IMapper mapper)
         {
             _productService = productService;
+            _mapper = mapper;
         }
 
         // GET: ProductController
         [HttpGet]
-        public async Task<ActionResult<List<Product>>> Get()
+        public async Task<ActionResult<List<DtoProductPresentation>>> Get([FromQuery] string? description,
+            [FromQuery] int? minPrice, [FromQuery] int? maxPrice, [FromQuery] int[]? categoryIds, [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
-            var products =  await _productService.GetAsync();
-            return Ok(products);
+            var (products, total) =  await _productService.GetAsync(description, minPrice, maxPrice, categoryIds, pageNumber, pageSize);
+            List<DtoProductPresentation> dtoProducts = _mapper.Map<List<Product>, List<DtoProductPresentation>>(products);
+
+            return Ok( new { products = dtoProducts, total });
         }
 
         // GET: ProductController/Details/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Product?>> Get(int id)
+        public async Task<ActionResult<DtoProductPresentation>> Get(int id)
         {
-            var product = await _productService.GetByIdAsync(id);
+            Product? product = await _productService.GetByIdAsync(id);
             if(product == null)
                 return NotFound();
 
-            return Ok(product);
+            DtoProductPresentation dtoProduct = _mapper.Map<DtoProductPresentation>(product);
+            return Ok(dtoProduct);
         }
     }
 }

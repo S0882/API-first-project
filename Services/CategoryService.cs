@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Repository;
-using Repository.DB;
+using Entities;
 
 namespace Services
 {

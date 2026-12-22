@@ -1,5 +1,4 @@
 ﻿using Entities;
-using Repository.DB;
 
 namespace Repository
 {

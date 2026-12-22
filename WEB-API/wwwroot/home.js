@@ -3,7 +3,7 @@
     const userData = {
         firstName: document.querySelector("#firstName").value,
         lastName: document.querySelector("#lastName").value,
-        Email: document.querySelector("#Email").value,
+        email: document.querySelector("#email").value,
         password: document.querySelector("#password").value
     };
     try {
@@ -52,18 +52,19 @@ const Strong = async () => {
 
 }
 
-const LogIn = async() => {
+const LogIn = async () => {
     const userData = {
-        userLogEmail: document.querySelector("#userLogEmail").value,
-        logPassword: document.querySelector("#logPassword").value
+        email: document.querySelector("#logEmail").value,
+        password: document.querySelector("#logPassword").value
     }
-        const responsePost = await fetch('/api/Users/Login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(userData)
-        });
+    const responsePost = await fetch('/api/Users/Login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(userData)
+    });
+
     if (responsePost.ok) {
         const user1 = await responsePost.json();
         sessionStorage.setItem("User", JSON.stringify(user1));

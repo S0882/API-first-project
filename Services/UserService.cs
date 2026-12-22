@@ -1,6 +1,5 @@
 ﻿using Entities;
 using Repository;
-using Repository.DB;
 using System.Text.Json;
 
 
@@ -25,9 +24,9 @@ namespace Services
             return await _userRepository.AddAsync(user);
         }
 
-        public async Task<User?> LoginAsync(UserLogin loginUser)
+        public async Task<User?> LoginAsync(User loginUser)
         {
-            return await _userRepository.GetByEmailAsync(loginUser.UserLogEmail);
+            return await _userRepository.GetByEmailAsync(loginUser.Email);
         }
 
         public async Task<User?> UpdateAsync(int id, User userToUpdate)

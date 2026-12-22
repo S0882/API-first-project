@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Repository.DB;
+using Entities;
 using Services;
+using AutoMapper;
+using DTOs;
 
 namespace WEB_API.Controllers
 {
@@ -11,27 +13,39 @@ namespace WEB_API.Controllers
     public class OrdersController : ControllerBase
     {
         private readonly IOrderService _orderService;
+        private readonly IMapper _mapper;
 
-        public OrdersController(IOrderService orderService)
+        public OrdersController(IOrderService orderService, IMapper mapper)
         {
             _orderService = orderService;
+            _mapper = mapper;
         }
 
-        [HttpGet]
-        public async Task<ActionResult<Order?>> Get(int id)
+        [HttpGet("{id}")]
+        public async Task<ActionResult<DtoOrderPresentation?>> Get(int id)
         {
-            var order = await _orderService.GetByIdAsync(id);
+            Order? order = await _orderService.GetByIdAsync(id);
             if(order == null)
                 return NotFound();
 
-            return Ok(order);
+            DtoOrderPresentation dtoOrder = _mapper.Map<DtoOrderPresentation>(order);
+            return Ok(dtoOrder);
         }
 
         [HttpPost]
-        public async Task<ActionResult<Order?>> Post(Order newOrder)
+        public async Task<ActionResult<DtoOrderPresentation>> Post(DtoOrderForCreate dtoNewOrder)
         {
-                var order = await _orderService.AddAsync(newOrder);
-                return CreatedAtAction(nameof(Get), new { id = order.Id }, order);
+            Order newOrder = _mapper.Map<Order>(dtoNewOrder);
+
+            Order? order = await _orderService.AddAsync(newOrder);
+            if (order == null)
+            {
+                return BadRequest("Failed to create order");
+            }
+
+            DtoOrderPresentation dtoOrder = _mapper.Map<DtoOrderPresentation>(order);
+
+            return CreatedAtAction(nameof(Get), new { id = dtoOrder.Id }, dtoOrder);
         }
     }
 }

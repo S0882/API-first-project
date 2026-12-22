@@ -2,7 +2,8 @@
 using System.Text.Json;
 using Entities;
 using Services;
-using Repository.DB;
+using DTOs;
+using AutoMapper;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -16,52 +17,66 @@ namespace WEB_API.Controllers
 
         private readonly IUserService _userService;
         private readonly IPasswordService _passwordService;
+        private readonly IMapper _mapper;
 
-        public UsersController(IUserService userService, IPasswordService passwordService)
+        public UsersController(IUserService userService, IPasswordService passwordService, IMapper mapper)
         {
            _userService = userService;
             _passwordService = passwordService;
+            _mapper = mapper;
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<User>> Get(int id)
+        public async Task<ActionResult<DtoUserPresentation>> Get(int id)
         {
             User? user = await _userService.GetByIdAsync(id);
-            if(user != null)
-                return Ok(user);
-            
-            return NotFound();
+            if(user == null)
+                return NotFound();
+
+            DtoUserPresentation dtoUser = _mapper.Map<DtoUserPresentation>(user);
+            return Ok(dtoUser);
         }
 
         [HttpPost]
         public async Task<ActionResult<User>> Post([FromBody] User user)
         {
-            //האם נכון לעשות את זה בסרביס ולא כאן? או לפחות לעשות בתוספת גם בסרביס?
             int strengh = _passwordService.GetStrength(user.Password);
             if (strengh < 2)
             {
                 return BadRequest("The password is too weak.");
             }
+
             user = await _userService.RegisterAsync(user);
-            return CreatedAtAction(nameof(Get), new { id = user.Id },user);
+            DtoUserPresentation dtoUser = _mapper.Map<DtoUserPresentation>(user);
+            return CreatedAtAction(nameof(Get), new { id = dtoUser.Id }, dtoUser);
         }
 
       
         [HttpPost("Login")]
-        public async Task<ActionResult<User>> Post([FromBody] UserLogin loginUser)
+        public async Task<ActionResult<DtoUserPresentation>> Post([FromBody] DtoUserLogin dtoUserLogin)
         {
-            User? user = await _userService.LoginAsync(loginUser);
+            User userLogin = _mapper.Map<User>(dtoUserLogin);
+            User? user = await _userService.LoginAsync(userLogin);
             if(user == null)
                 return NoContent();
 
-            return Ok(user);
+            DtoUserPresentation dtoUser = _mapper.Map<DtoUserPresentation>(user);
+            return Ok(dtoUser);
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult> Put(int id, [FromBody] User userToUpdate)
+        public async Task<ActionResult> Put(int id, [FromBody] DtoUserForUpdate dtoUserForUpdate)
         {
-            User? user = await _userService.UpdateAsync(id, userToUpdate);  
-            if(user == null)
+            User userFotUpdate = _mapper.Map<User>(dtoUserForUpdate);
+            
+            int strengh = _passwordService.GetStrength(userFotUpdate.Password);
+            if (strengh < 2)
+            {
+                return BadRequest("The password is too weak.");
+            }
+
+            User? user = await _userService.UpdateAsync(id, userFotUpdate);
+            if (user == null)
                 return NotFound($"User with id {id} was not found.");
 
             return Ok();

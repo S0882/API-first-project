@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using Repository.DB;
+using Entities;
 
 namespace Repository
 {
@@ -18,14 +18,20 @@ namespace Repository
 
         public async Task<Order?> GetByIdAsync(int id)
         {
-            return await _DbContext.FindAsync<Order>(id);
+            return await _DbContext.Orders
+                .AsNoTracking()
+                .Include(o=>o.User)
+                .Include(o => o.OrderItems)
+                    .ThenInclude(oi => oi.Product)
+                        .ThenInclude(p => p.Category)
+                .FirstOrDefaultAsync(o => o.Id == id);
         }
 
         public async Task<Order?> AddAsync(Order order)
         {
-            await _DbContext.Orders.AddAsync(order);
+             _DbContext.Orders.Add(order);
             await _DbContext.SaveChangesAsync();
-            return order;
+            return await GetByIdAsync(order.Id);
         }
     }
 }
