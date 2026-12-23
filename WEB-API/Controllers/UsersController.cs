@@ -37,6 +37,7 @@ namespace WEB_API.Controllers
             return Ok(dtoUser);
         }
 
+        //The assignment asks controller actions to use DTOs (for example UserDto), not the entity User
         [HttpPost]
         public async Task<ActionResult<User>> Post([FromBody] User user)
         {
